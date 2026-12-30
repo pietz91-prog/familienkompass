@@ -1,52 +1,37 @@
-# Changelog Familienkompass
+# Familienkompass – Changelog Version 6 (28.12.2026)
 
-## Version 6.0
+## Design
+- Neue Glass UI: halbtransparente Karten mit Unschärfe, ruhige Farbverläufe, weichere Schatten, klare Typohierarchie
+- Emojis in der Oberfläche durch einheitliche Linien-Icons (SVG, eingebettet) ersetzt
+- Navigation unten als schwebende Glasleiste, große Touchflächen für Handy und iPad
+- Responsives Layout: Handy einspaltig, iPad/Desktop mit breiteren Kartenrastern
 
-### Neu: Ein Geldplan statt zwei Listen
-- **„Kosten & Budget“ ist jetzt die einzige Stelle für Kosten.** Die frühere Kostenerfassung und die Budgetplanung sind zusammengeführt.
-- Jeder Posten hat Betrag und Intervall (monatlich, vierteljährlich, halbjährlich, jährlich, wöchentlich, vierwöchentlich). Den Monatswert rechnet die App.
-- Aus den Posten entstehen automatisch die Topf-Budgets, der Geldfluss und die Beträge der Daueraufträge.
-- Die alte Kostenliste aus der Vorversion wird angezeigt und kann Posten für Posten übernommen und danach gelöscht werden.
+## Fortschritt neu aufgebaut
+Vorher gab es drei Stellen (Erfolgshinweis im Hero, „Euer Weg“, separate Erfolge). Jetzt gibt es genau **eine** Sektion „Fortschritt“ mit vier Reitern:
+- **Etappen**: der Weg zum Ziel, wie bisher
+- **Dieser Monat**: 8 Monatsziele, die sich jeden Monat zurücksetzen (Buchungen erfasst, Wochenrückblicke, Monatsabsicht, Lebensmittelbudget gehalten, Töpfe im Rahmen, Gesamtbudget gehalten, Raten bezahlt, Monat abgeschlossen)
+- **Gesamt**: 12 dauerhafte Meilensteine, jeweils mit Datum „Erreicht am …“
+- **Rückblick**: Verlauf der Monatsziele der letzten 6 Monate als Balken plus Zeitleiste „Eure Geschichte“ mit erreichten Meilensteinen und Monatsabschlüssen
+- Der Hero zeigt nur noch Budgetstatus und aktuelle Etappe, keine doppelte Erfolgszahl mehr
 
-### Neu: Kontomodell nach eurem Plan
-- Vier C24-Pockets: Haus, Lebensmittel, Familie & Freizeit, Sparen & Rücklagen.
-- Familie und Freizeit sind ein gemeinsamer Topf. Private Versicherungen gehören dorthin, Hausversicherungen in den Topf Haus.
-- Mobilität läuft über das C24-Gemeinschaftskonto.
-- Schuldenraten sind Posten im Topf Schulden und bleiben auf seinem ING-Konto. Sie werden vom Beitrag an das Gemeinschaftskonto abgezogen.
-- Neue Seite **„Konten & Daueraufträge“**: Einnahmen, persönlicher Puffer und alle Daueraufträge mit Beträgen, die sich bei jeder Planänderung mit aktualisieren.
-- **Regel 1 ist eingebaut:** Wenn mehr verplant ist als eingeht, warnt die App auf Übersicht, Budgetseite und bei den Daueraufträgen.
+## Daten und Logik
+- Datenmodell Version 7, Speicherschlüssel `familienkompass_v4` unverändert, alte Daten werden automatisch übernommen
+- Neues Feld `achieved` speichert, wann ein Meilenstein erreicht wurde. Bereits erfüllte Meilensteine bekommen beim ersten Start das Startdatum (nicht das echte historische Datum, das ist nicht bekannt)
+- Kostenliste bleibt einzige Quelle für die Budgetplanung
+- Startplan-Import ersetzt nur Einnahmen und Budget, Buchungen, Rückblicke, Schulden und Erfolge bleiben erhalten
 
-### Neu: Dashboard
-- Hero-Karte mit Budgetfortschritt, aktueller Etappe und Anzahl der Erfolge.
-- **Finanzcoach:** Eine Botschaft, die aus euren Zahlen berechnet wird, zum Beispiel „Plan zu groß“, „Etwas langsamer machen“ mit Betrag pro Tag oder „Ihr liegt im Plan“.
-- Kennzahlen: Monat vergangen, Budget genutzt, Wochen-Serie, Monate im Budget.
-- Grafik **„So fließt euer Geld“**: beide ING-Konten und Kindergeld, das C24-Gemeinschaftskonto und ein farbiger Balken mit der Aufteilung auf Pockets, Gemeinschaftskonto und Puffer.
-- **„Euer Weg“** in 6 Etappen: Transparenz, Plan gedeckt, C24 startklar, Im Budget, Schulden tilgen, Rücklagen.
-- **Erfolge:** 12 Abzeichen, unter anderem für die erste Buchung, den gedeckten Plan, 4 Wochen am Stück und den ersten Monat im Budget.
-- Neue Erfolgsmomente: erste Buchung, Plan gedeckt, Wochen-Serie.
+## Geprüft (automatisiert, Node.js)
+60 von 60 Tests bestanden, u. a.:
+- Migration von v6, Startplan-Import (verfügbar 4.068,00 €, geplant 3.809,23 €, frei 258,77 €), Pocket-Summen
+- Intervall-Umrechnung (240 € jährlich = 20 €/Monat)
+- Dashboard enthält genau eine Fortschrittssektion, keine Emojis, keine doppelte Erfolgsanzeige
+- Monatsziele, Meilensteine mit Datum, Rückblick inkl. Monatsabschluss
+- Alle Ansichten ohne `undefined`, `NaN`, `Infinity`, auch leerer Zustand und Onboarding
+- Speichern und Laden erhalten die Erfolgsdaten; keine persönlichen Finanzdaten im App-Code
 
-### Design
-- Überarbeitete Farbwelt mit eigener Farbe je Topf, Glas-Effekt in der Kopfzeile, Hero-Karten mit Verlauf und Abschnittsüberschriften.
-- Kacheln mit farbiger Kante je Topf. Auf der Übersicht stehen nur Töpfe mit Budget oder Ausgaben.
-- Dark Mode bleibt erhalten.
-
-### Weitere Änderungen
-- **Startplan-Import:** Eine private JSON-Datei mit `"planOnly": true` ersetzt nur Einnahmen, Puffer und Posten. Buchungen, Rückblicke und Schulden bleiben.
-- Wochenrückblicke werden je Kalenderwoche gespeichert, daraus wird die Wochen-Serie berechnet.
-- Der Rest beim Monatsabschluss wird über Haus, Lebensmittel, Familie & Freizeit und Mobilität gerechnet.
-- Kontoauszug-Import: Hausrat-, Glas- und Gebäudeversicherungen werden dem Topf Haus vorgeschlagen, andere Versicherungen dem Topf Familie & Freizeit.
-- Die Regeln sind an die neuen Vereinbarungen angepasst. Haken aus der Vorversion werden deshalb zurückgesetzt und müssen neu bestätigt werden.
-
-### Datenübernahme
-- Der Speicherschlüssel bleibt gleich. Daten der Vorversion werden automatisch übernommen.
-- Alte Töpfe werden zugeordnet: Familie, Freizeit und Versicherungen zu Familie & Freizeit, Rücklagen zu Sparen.
-- Bisherige Posten werden mit Intervall „Monatlich“ übernommen. Eingefrorene Monatspläne und Überträge werden ebenfalls umgestellt.
-
-### Geprüft
-- 59 automatische Prüfungen bestanden: Datenübernahme, Startplan, Intervallrechnung, Warnung bei Überplanung, eingefrorene Vormonate, Dashboard-Inhalte, Daueraufträge, Buchung, Wochen-Serie, Monatsabschluss mit Rücklagen und Aufheben, Belegerkennung, Speichern und Laden sowie alle Ansichten ohne Darstellungsfehler.
-- HTML-Struktur aller Ansichten ist sauber geschlossen.
-- Im Code stehen keine persönlichen Namen, Kontonummern, Fahrzeuge oder Beträge.
-
-### Nicht geprüft
-- Keine Prüfung in einem echten Browser oder auf dem iPad, die Darstellung wurde nicht visuell kontrolliert.
-- Der ING-PDF-Import wurde in dieser Version nicht erneut mit dem Kontoauszug getestet, weil die Datei nicht mehr vorlag. Die Import-Logik ist unverändert, neu ist nur die Topf-Zuordnung.
+## Nicht geprüft / Hinweise
+- **Kein echter Browsertest**: In der Arbeitsumgebung ist kein Browser installiert. Optik und Bedienung bitte auf Handy/iPad kontrollieren
+- Kassenbon-Foto und PDF-Import nur mit Testtext geprüft, nicht mit echten Dateien
+- Diese Version wurde aus Ausschnitten der `index 5.html` neu aufgebaut. Bitte vor dem Ersetzen ein Backup (Mehr → Daten → Export) machen
+- Tesseract.js und PDF.js werden beim Import aus dem Internet geladen
+- `Familienkompass_Startplan_PRIVAT.json` enthält Finanzdaten und gehört nicht auf GitHub
